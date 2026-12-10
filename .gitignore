@@ -1,0 +1,14 @@
+node_modules/\n**/node_modules/\ndist/\n**/dist/\n.env\n**/.env\n.DS_Store\ncoverage/\n
+# Dependencies and build files
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local files
+.DS_Store

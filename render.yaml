@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: fittrack-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://fittrack-web.onrender.com
+
+  - type: web
+    name: fittrack-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://fittrack-api.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
